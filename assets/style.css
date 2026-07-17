@@ -1,0 +1,423 @@
+/* =====================================================================
+   Perpustakaan UNINDRA — Design System
+   Tema: "Kartu Katalog" — arsip perpustakaan klasik dibaca ulang secara
+   modern. Warna kertas hangat, aksen hijau tinta & emas stempel,
+   tipografi serif untuk judul (nuansa label katalog) + sans rapi untuk
+   data tabel.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+
+:root {
+    --paper: #F6F1E4;
+    --paper-raised: #FFFDF8;
+    --ink: #202A3B;
+    --ink-soft: #5B6472;
+    --forest: #2F5D50;
+    --forest-dark: #204039;
+    --gold: #B9862F;
+    --gold-soft: #E7CE9C;
+    --red-stamp: #A23B2E;
+    --border: #DED2AE;
+    --border-soft: #E9E0C8;
+    --shadow: 0 10px 30px -12px rgba(32, 42, 59, 0.18);
+    --shadow-sm: 0 4px 14px -6px rgba(32, 42, 59, 0.15);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 10% 0%, rgba(185, 134, 47, 0.07), transparent 45%),
+        var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+.page-wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 32px 24px 72px;
+}
+
+/* ---------- Top bar / catalog spine ---------- */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+    border-bottom: 2px solid var(--ink);
+}
+
+.brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.brand .mark {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--paper-raised);
+    background: var(--forest);
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.brand h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 22px;
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+.brand span.sub {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 500;
+}
+
+nav.tabs {
+    display: flex;
+    gap: 6px;
+}
+
+nav.tabs a {
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--ink-soft);
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: all .15s ease;
+}
+
+nav.tabs a:hover { color: var(--ink); background: var(--border-soft); }
+nav.tabs a.active { color: var(--paper-raised); background: var(--forest); }
+
+/* ---------- Eyebrow / section label ---------- */
+.eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin: 0 0 6px;
+}
+
+h2.title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 26px;
+    margin: 0 0 24px;
+    letter-spacing: -0.01em;
+}
+
+/* ---------- Cards ---------- */
+.card {
+    background: var(--paper-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 20px 24px;
+    border-bottom: 1px dashed var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.card-header h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.card-body { padding: 24px; }
+
+.punch-hole {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: inset 0 0 0 1.5px var(--border);
+}
+
+/* ---------- Two column input/output layout (soal no. 4) ---------- */
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+@media (max-width: 760px) {
+    .two-col { grid-template-columns: 1fr; }
+}
+
+/* ---------- Forms ---------- */
+.field { margin-bottom: 16px; }
+
+.field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.field input[type="date"],
+.field select {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.field input:focus, .field select:focus {
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px rgba(47, 93, 80, 0.15);
+}
+
+.field .hint { font-size: 12px; color: var(--ink-soft); margin-top: 4px; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 11px 20px;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease, background .15s ease;
+}
+
+.btn-primary { background: var(--forest); color: var(--paper-raised); }
+.btn-primary:hover { background: var(--forest-dark); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+
+.btn-ghost { background: transparent; color: var(--ink-soft); border: 1.5px solid var(--border); }
+.btn-ghost:hover { border-color: var(--ink-soft); color: var(--ink); }
+
+.btn-danger { background: transparent; color: var(--red-stamp); border: 1.5px solid var(--red-stamp); }
+.btn-danger:hover { background: var(--red-stamp); color: var(--paper-raised); }
+
+/* ---------- Tables ---------- */
+table.data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+table.data th {
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding: 10px 12px;
+    border-bottom: 2px solid var(--ink);
+}
+
+table.data td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: middle;
+}
+
+table.data tbody tr:hover { background: rgba(47, 93, 80, 0.05); }
+
+.code { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--forest-dark); }
+
+.badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.badge-ok { background: rgba(47, 93, 80, 0.12); color: var(--forest-dark); }
+.badge-warn { background: rgba(185, 134, 47, 0.15); color: var(--gold); }
+.badge-empty { background: rgba(162, 59, 46, 0.12); color: var(--red-stamp); }
+
+.row-actions a {
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-right: 10px;
+}
+.row-actions a.edit { color: var(--forest); }
+.row-actions a.hapus { color: var(--red-stamp); }
+
+/* ---------- Alerts ---------- */
+.alert {
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    border: 1.5px solid transparent;
+}
+.alert-ok { background: rgba(47, 93, 80, 0.08); border-color: rgba(47, 93, 80, 0.3); color: var(--forest-dark); }
+.alert-error { background: rgba(162, 59, 46, 0.08); border-color: rgba(162, 59, 46, 0.35); color: var(--red-stamp); }
+
+/* ---------- Output / stamp (signature element for soal no.4) ---------- */
+.output-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--ink-soft);
+    gap: 10px;
+}
+
+.output-empty .glyph {
+    font-family: 'Fraunces', serif;
+    font-size: 34px;
+    color: var(--border);
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 14px;
+}
+.result-row:last-of-type { border-bottom: none; }
+.result-row .label { color: var(--ink-soft); font-weight: 500; }
+.result-row .value { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+
+.stamp-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 18px 0 6px;
+}
+
+.stamp {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 3px solid;
+    border-radius: 10px;
+    padding: 10px 18px;
+    transform: rotate(-6deg);
+    opacity: 0.92;
+}
+
+.stamp.ontime { color: var(--forest); border-color: var(--forest); }
+.stamp.late { color: var(--red-stamp); border-color: var(--red-stamp); }
+
+/* ---------- Dashboard stat cards ---------- */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+@media (max-width: 760px) { .stat-grid { grid-template-columns: 1fr; } }
+
+.stat-card {
+    background: var(--paper-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+}
+.stat-card .num {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--forest-dark);
+    display: block;
+}
+.stat-card .label {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    font-weight: 500;
+}
+
+.nav-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+@media (max-width: 760px) { .nav-grid { grid-template-columns: 1fr; } }
+
+.nav-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--paper-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    box-shadow: var(--shadow-sm);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.nav-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: var(--forest);
+}
+.nav-card .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--forest);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.nav-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 21px;
+    margin: 8px 0 6px;
+}
+.nav-card p { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+
+footer.foot {
+    margin-top: 48px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--border);
+    font-size: 12px;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+}
